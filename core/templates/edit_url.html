@@ -1,0 +1,19 @@
+{% include 'navbar.html' %}
+
+<div class="container mt-4">
+    <h3>Edit URL</h3>
+
+    <form method="POST" class="card p-4 shadow-sm mt-3">
+        {% csrf_token %}
+
+        <label class="form-label">Title</label>
+        <input type="text" name="title" value="{{ url.title }}" class="form-control mb-3">
+
+        <label class="form-label">Original URL</label>
+        <input type="url" name="original_url" value="{{ url.original_url }}" class="form-control mb-3">
+
+        <button class="btn btn-primary">Update URL</button>
+    </form>
+
+    <a class="btn btn-secondary mt-3" href="/urls/">Back to List</a>
+</div>

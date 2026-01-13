@@ -1,0 +1,75 @@
+{% include 'navbar.html' %}
+
+<style>
+    body {
+        background: #f5f6fa;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .dashboard-container {
+        max-width: 700px;
+        margin: 70px auto;
+        padding: 40px;
+        background: #ffffff;
+        border-radius: 14px;
+        box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        text-align: center;
+    }
+
+    h2 {
+        font-weight: 600;
+        color: #333;
+    }
+
+    .sub-text {
+        font-size: 16px;
+        color: #666;
+        margin-bottom: 30px;
+    }
+
+    .btn-minimal {
+        padding: 12px 24px;
+        font-size: 16px;
+        border-radius: 8px;
+        text-decoration: none;
+        display: inline-block;
+        margin: 10px;
+        transition: 0.2s ease-in-out;
+        border: 1px solid transparent;
+    }
+
+    .btn-add {
+        background: #4a90e2;
+        color: white;
+    }
+
+    .btn-add:hover {
+        background: #3b7ac2;
+    }
+
+    .btn-view {
+        background: #27ae60;
+        color: white;
+    }
+
+    .btn-view:hover {
+        background: #1f8c4c;
+    }
+</style>
+
+
+<div class="dashboard-container">
+
+    <h2>Welcome {{ request.user.username }}</h2>
+
+    <p class="sub-text">Manage all your shortened URLs from your dashboard.</p>
+
+    <a href="/add-url/" class="btn-minimal btn-add">
+        ➕ Add New URL
+    </a>
+
+    <a href="/urls/" class="btn-minimal btn-view">
+        📄 View My URLs
+    </a>
+
+</div>
